@@ -1,0 +1,51 @@
+schema_version: 1
+
+context:
+  version: "0.0.10"
+
+package:
+  name: gorilla-cli
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/gorilla-cli/gorilla-cli-${{ version }}.tar.gz
+  sha256: bf375230a06fac99ba56f14f49474466036f072751cd1d5a1908e8ace561856c
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - gorilla = go_cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - requests
+    - halo
+    - prompt-toolkit
+
+tests:
+  - python:
+      imports:
+        - go_questionary
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/gorilla-llm/gorilla-cli
+  summary: LLMs for CLI
+  description: Suggests shell commands from natural-language requests.
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - dbast
